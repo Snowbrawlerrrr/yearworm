@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yearworm: the music timeline party game</title>
+<meta name="description" content="Hear a song, place it in time, grow your worm. A party game for two or more players that plays through your own Spotify app.">
+<meta name="theme-color" content="#dbe7f4">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <span class="mark"><img src="icon.svg" alt="" width="30" height="30">Yearworm</span>
+  <span class="bar-actions">
+    <button class="quiet" data-act="rules">Rules</button>
+    <button class="quiet" data-act="quit" id="quit" hidden>End game</button>
+  </span>
+</header>
+<main id="app"></main>
+<noscript><p class="note">Yearworm needs JavaScript to run.</p></noscript>
+<dialog id="rules" aria-labelledby="rules-h">
+  <h2 id="rules-h">How to play</h2>
+  <ol>
+    <li>Everyone starts with one song and two sparks. Your songs form a worm, oldest at the tail.</li>
+    <li>The DJ opens the next song in Spotify and plays it without saying what it is.</li>
+    <li>On your turn, choose where the song belongs in your worm. Songs from the same year fit on either side of each other.</li>
+    <li>Other players can bet one spark on a different spot. If you are wrong and they are right, the song joins their worm.</li>
+    <li>Name the title and the artist before the reveal to earn a spark. The DJ decides if it counts.</li>
+    <li>One spark buys the song's decade, or a different song.</li>
+    <li>The first worm to reach the target length wins.</li>
+  </ol>
+  <form method="dialog"><button class="main">Got it</button></form>
+</dialog>
+<dialog id="leave" aria-labelledby="leave-h">
+  <h2 id="leave-h">End this game?</h2>
+  <p>The worms so far will be lost.</p>
+  <form method="dialog" class="row"><button class="main" value="yes">End game</button><button value="no">Keep playing</button></form>
+</dialog>
+<footer>Yearworm is an independent fan project. It has no connection to Spotify and stores nothing outside this browser.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
